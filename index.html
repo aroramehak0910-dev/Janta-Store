@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janta Store | Everyday Essentials</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #faf8ef;
+            color: #263b2c;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            background: #234b35;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #f4d36b;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 430px;
+            padding: 90px 8%;
+            display: flex;
+            align-items: center;
+            background: #e8edda;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #234b35;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #e4b943;
+            color: #263b2c;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #d4a52d;
+        }
+
+        /* Common Sections */
+        section {
+            padding: 65px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: #234b35;
+        }
+
+        .section-title p {
+            color: #666;
+            margin-top: 8px;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: auto;
+            font-size: 16px;
+        }
+
+        /* Products */
+        .products {
+            background: #faf8ef;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .product-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .product-card h3 {
+            color: #234b35;
+            margin-bottom: 8px;
+        }
+
+        .product-card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Offers */
+        .offers {
+            background: #e8edda;
+            text-align: center;
+        }
+
+        .offer-box {
+            background: #234b35;
+            color: white;
+            padding: 40px 20px;
+            border-radius: 12px;
+        }
+
+        .offer-box h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        /* Why Choose Us */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            text-align: center;
+        }
+
+        .feature {
+            padding: 20px;
+        }
+
+        .feature span {
+            font-size: 38px;
+        }
+
+        .feature h3 {
+            margin: 12px 0;
+            color: #234b35;
+        }
+
+        /* Contact */
+        .contact {
+            background: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info p {
+            margin: 15px 0;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: #234b35;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer p {
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 850px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            .hero {
+                padding: 65px 7%;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .product-grid,
+            .features-grid,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 45px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">🛒 Janta Store</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#products">Products</a>
+            <a href="#offers">Offers</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Homepage -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Your Neighbourhood Store for Everyday Essentials</h1>
+
+            <p>
+                From daily groceries to household necessities,
+                find everything you need at Janta Store.
+                Quality products, reasonable prices and
+                friendly service, all under one roof.
+            </p>
+
+            <a href="#products" class="btn">Explore Products</a>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section class="about" id="about">
+        <div class="section-title">
+            <h2>About Janta Store</h2>
+            <p>Your trusted neighbourhood grocery store</p>
+        </div>
+
+        <div class="about-content">
+            <p>
+                Janta Store is a local grocery and ration store
+                dedicated to making everyday shopping simple
+                and convenient for families in the neighbourhood.
+            </p>
+
+            <br>
+
+            <p>
+                We believe that everyday essentials should be
+                easily accessible and reasonably priced.
+                From grains and pulses to cooking essentials
+                and household products, we aim to provide
+                everything our customers need in one place.
+            </p>
+
+            <br>
+
+            <p>
+                Our focus is on customer satisfaction,
+                quality products and building lasting
+                relationships with the community we serve.
+            </p>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+        <div class="section-title">
+            <h2>Our Products</h2>
+            <p>Everything you need for your everyday household needs.</p>
+        </div>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+                <div class="product-icon">🌾</div>
+                <h3>Grains & Cereals</h3>
+                <p>Rice, wheat and other everyday grains.</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">🫘</div>
+                <h3>Pulses & Lentils</h3>
+                <p>A variety of dals, beans and lentils.</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">🌻</div>
+                <h3>Oils & Ghee</h3>
+                <p>Cooking oils, ghee and kitchen essentials.</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">🧂</div>
+                <h3>Spices & Masalas</h3>
+                <p>Everyday spices and flavourful seasonings.</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">🍪</div>
+                <h3>Snacks & Biscuits</h3>
+                <p>Packaged snacks, biscuits and refreshments.</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">🥛</div>
+                <h3>Dairy Products</h3>
+                <p>Milk, curd and other dairy essentials.</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">🧴</div>
+                <h3>Personal Care</h3>
+                <p>Daily hygiene and personal care products.</p>
+            </div>
+
+            <div class="product-card">
+                <div class="product-icon">🧹</div>
+                <h3>Household Needs</h3>
+                <p>Cleaning supplies and household necessities.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="offers" id="offers">
+        <div class="offer-box">
+            <h2>Everyday Needs, Everyday Value!</h2>
+
+            <p>
+                Visit Janta Store for affordable everyday
+                essentials and exciting seasonal offers.
+            </p>
+
+            <br>
+
+            <a href="#contact" class="btn">Get in Touch</a>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section>
+        <div class="section-title">
+            <h2>Why Choose Janta Store?</h2>
+            <p>Small things that make everyday shopping better.</p>
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feature">
+                <span>💰</span>
+                <h3>Affordable Prices</h3>
+                <p>Everyday essentials at reasonable prices.</p>
+            </div>
+
+            <div class="feature">
+                <span>🤝</span>
+                <h3>Friendly Service</h3>
+                <p>Personal attention and a welcoming experience.</p>
+            </div>
+
+            <div class="feature">
+                <span>🏪</span>
+                <h3>Neighbourhood Convenience</h3>
+                <p>Your everyday grocery needs in one place.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Us -->
+    <section class="contact" id="contact">
+
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>We would love to hear from you!</p>
+        </div>
+
+        <div class="contact-container">
+
+            <div class="contact-info">
+                <h3>Visit Janta Store</h3>
+
+                <p>📍 Location: Ashok Vihar Phase-1 ,Delhi, India</p>
+
+                <p>📞 Phone: +91 11 12345678</p>
+
+                <p>✉️ Email: contact@jantastore.com</p>
+
+                <p>🕒 Business Hours: Monday – Sunday, 9:00 AM – 9:00 PM</p>
+
+                <p>
+                    For product enquiries and general
+                    information, feel free to get in touch.
+                </p>
+            </div>
+
+            <div>
+                <h3>Send an Enquiry</h3>
+
+                <form id="contactForm">
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Your Name"
+                        required
+                    >
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Your Email"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        id="subject"
+                        placeholder="Subject"
+                        required
+                    >
+
+                    <textarea
+                        id="message"
+                        placeholder="Write your message here..."
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="btn">
+                        Submit Enquiry
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3>🛒 Janta Store</h3>
+
+        <p>Your Neighbourhood Store for Everyday Essentials.</p>
+
+        <p>© 2026 Janta Store. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Basic JavaScript -->
+    <script>
+        document.getElementById("contactForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            alert(
+                "Thank you for contacting Janta Store! " +
+                "This is a demonstration form."
+            );
+
+            this.reset();
+
+        });
+    </script>
+
+</body>
+</html>
+
